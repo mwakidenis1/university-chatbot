@@ -1,0 +1,210 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef3f9;
+    background-image:
+        linear-gradient(rgba(238, 243, 249, 0.9), rgba(238, 243, 249, 0.9)),
+        url("../images/meru-university-logo.png");
+    background-position: center, center;
+    background-repeat: no-repeat;
+    background-size: cover, min(50vw, 460px);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 850px;
+    height: 85vh;
+    min-height: 500px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(2px);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.chat-header {
+    background: #123b68;
+    color: white;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-info h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.header-info p {
+    font-size: 13px;
+    color: #dce8f5;
+}
+
+.status {
+    font-size: 12px;
+    color: #b9f6ca;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    background-color: #f7f9fc;
+    background-image:
+        linear-gradient(rgba(247, 249, 252, 0.9), rgba(247, 249, 252, 0.9)),
+        url("../images/meru-university-logo.png");
+    background-position: center, center;
+    background-repeat: no-repeat;
+    background-size: cover, min(44vw, 360px);
+}
+
+.message {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+}
+
+.message.user {
+    margin-left: auto;
+    align-items: flex-end;
+}
+
+.message.bot {
+    align-items: flex-start;
+}
+
+.message-content {
+    padding: 13px 17px;
+    border-radius: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .message-content {
+    background: #1769aa;
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.bot .message-content {
+    background: white;
+    color: #263445;
+    border: 1px solid #e1e7ef;
+    border-bottom-left-radius: 3px;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #8492a3;
+    margin-top: 5px;
+}
+
+.chat-input-area {
+    padding: 18px;
+    border-top: 1px solid #e5eaf0;
+    background: white;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #d5deea;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-form input:focus {
+    border-color: #1769aa;
+}
+
+.send-btn {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 0 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.send-btn:hover {
+    background: #104c80;
+}
+
+.send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.chat-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.clear-btn {
+    background: transparent;
+    border: none;
+    color: #1769aa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.footer-text {
+    font-size: 11px;
+    color: #8995a4;
+}
+
+.typing {
+    color: #8492a3;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+    }
+
+    .chat-container {
+        height: 100vh;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .chat-box {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .chat-header {
+        padding: 17px;
+    }
+}
