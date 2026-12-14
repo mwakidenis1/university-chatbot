@@ -87,7 +87,19 @@ KNOWLEDGE = [
         ),
     },
     {
-        "keywords": ["bsc", "bachelor", "undergraduate", "computer science", "information technology", "data science", "security"],
+        "keywords": ["sci", "computing", "informatics", "school of computing"],
+        "response": (
+            "School of Computing and Informatics (SCI) offers:\n\n"
+            "Postgraduate: Ph.D. in Computer Science, Masters in Computer Science, "
+            "MSc Information Technology, MSc Data Science.\n"
+            "Undergraduate: BSc Computer Science, BSc Computer Technology, BSc Information Science, "
+            "BSc Business Information Technology, BSc Information Technology, BSc Computer Security & Forensics, "
+            "BSc Data Science, Bachelor of Communication and Journalism.\n"
+            "Professional/Short: ICDL, Huawei HCIA, Cisco CCNA/CCNP, Certificate in CCTV Installation."
+        ),
+    },
+    {
+        "keywords": ["bsc computer science", "bsc computer technology", "bsc information science", "bsc information technology", "bsc business information technology", "bsc computer security", "bsc data science", "communication and journalism"],
         "response": (
             "SCI Undergraduate programmes (8 semesters, Full-time, Main Campus Nchiru):\n"
             "- BSc Computer Science\n"
@@ -130,6 +142,121 @@ KNOWLEDGE = [
             "- Cisco Certification CCNA, CCNP - Ksh. 10,000 per module\n"
             "- Certificate in CCTV Installation - Ksh. 20,000 (KCSE D+ or equivalent, 1 week)\n"
             "Mode: Fulltime/Part time/weekend/Online  |  Campus: Main/Town"
+        ),
+    },
+    {
+        "keywords": ["agriculture", "safs", "school of agriculture", "bsc agriculture", "bsc horticulture", "bsc food science", "bsc animal health", "bsc agribusiness"],
+        "response": (
+            "School of Agriculture and Food Science (SAFS) degree programmes:\n\n"
+            "Undergraduate (8 semesters, Full-time/Weekend, Main Campus Nchiru, tuition Ksh. 45,000/semester):\n"
+            "- BSc Agriculture: KCSE C+ with C in Biology, Chemistry, Mathematics/Physics/Geography, and C in English/Kiswahili, OR Diploma in Agriculture/Horticulture/Biology from KNEC.\n"
+            "- BSc Horticulture: KCSE C+ with C in Chemistry, Biology, Mathematics/Physics, and C in English/Kiswahili, OR Diploma in Food Science/Nutrition.\n"
+            "- BSc Food Science and Technology: KCSE C+ with C in Chemistry, Biology, Mathematics/Physics, and C in English/Kiswahili.\n"
+            "- BSc Animal Health and Production: KCSE C+ with C in Biology, Chemistry, Mathematics, and C in English/Kiswahili, OR Diploma in Animal Health/Agriculture.\n"
+            "- BSc Agribusiness Management: KCSE C+.\n\n"
+            "Postgraduate:\n"
+            "- MSc Horticulture / MSc Food Science and Technology / MSc Agriculture: 2 years, Weekend/Evening, Meru Town Campus (Hart Towers), Ksh. 60,000/semester.\n"
+            "- PhD Agricultural Science / PhD Food Science: 3 years, Main Campus (Nchiru), Ksh. 105,000/semester.\n"
+        ),
+    },
+    {
+        "keywords": ["business", "sbe", "school of business", "bcom", "bsc finance", "bsc economics", "bsc human resource", "mba", "bachelor of commerce"],
+        "response": (
+            "School of Business and Economics (SBE) degree programmes:\n\n"
+            "Undergraduate (8 semesters, Full-time/Weekend, Main Campus Nchiru & Meru Town Campus, tuition Ksh. 45,000/semester):\n"
+            "- Bachelor of Commerce (BCom)\n"
+            "- BSc Finance: KCSE C+ with C in Mathematics and English.\n"
+            "- BSc Human Resource Management\n"
+            "- BSc Economics and Statistics: KCSE C+ with C in Mathematics and English.\n"
+            "- BSc Business Administration\n"
+            "- BSc Procurement and Logistics Management\n"
+            "- BSc Applied Accounting\n"
+            "- BSc E-Commerce\n\n"
+            "Postgraduate:\n"
+            "- MBA / MSc Entrepreneurship / MSc Finance / MSc Supply Chain Management: 2 years, Weekend/Evening, Ksh. 60,000/semester. Entry: Bachelor's with Upper Second Class, OR Lower Second with 2-3 years experience.\n"
+            "- PhD Business Management: 3 years, Ksh. 105,000/semester.\n\n"
+            "Professional (6 months, Full-time/Evening, Nchiru/Hart Towers):\n"
+            "- CPA/CPS Sections I-VI: Ksh. 14,000-16,000 per section.\n"
+            "- CIFA Sections I-VI: Ksh. 14,000-16,000 per section.\n"
+            "- CAMS: Ksh. 12,000 (KCSE D+ and above).\n"
+            "- APS-K Levels: Ksh. 20,000 per level.\n"
+        ),
+    },
+    {
+        "keywords": ["engineering", "sea", "school of engineering", "btech", "bachelor of technology", "civil engineering", "mechanical engineering", "electrical engineering"],
+        "response": (
+            "School of Engineering and Architecture (SEA) degree programmes:\n\n"
+            "Undergraduate:\n"
+            "- Bachelor of Technology (Electrical and Electronic Engineering)\n"
+            "- Bachelor of Technology (Mechanical Engineering)\n"
+            "- Bachelor of Technology (Civil Engineering)\n"
+            "Entry: KCSE C+ with cluster subjects Mathematics, Physics, Chemistry, Biology/Group III/IV/V; OR A-Levels with 2 principal passes in Maths and Physics; OR Credit pass KNEC Diploma in relevant Engineering.\n"
+            "Duration: 4 semesters  |  Mode: Full-time/Part-time/Weekend  |  Campus: Main Campus (Nchiru)  |  Tuition: Ksh. 60,000/semester.\n\n"
+            "TVET Diplomas also available: Civil Engineering, Electrical Engineering, Mechanical Engineering, Automotive Engineering, Building Technician, Construction Management, Water & Sanitation, Welding & Fabrication (KCSE C-)."
+        ),
+    },
+    {
+        "keywords": ["education", "sed", "school of education", "bed", "bachelor of education", "pgde", "med"],
+        "response": (
+            "School of Education (SEd) degree programmes:\n\n"
+            "Undergraduate (8 semesters, Full-time/Weekend, Nchiru & Hart Towers, tuition Ksh. 45,000/semester):\n"
+            "- Bachelor of Education (Science): KCSE C+ with C in English/Kiswahili and C+ in two teaching subjects (Maths, Physics, Chemistry, Biology, Agriculture).\n"
+            "- Bachelor of Education (Arts): KCSE C+ with C in English/Kiswahili and C+ in two teaching subjects (English, Literature, Maths, Geography, History, CRE, Business, Computer, PE, Music).\n"
+            "- Bachelor of Education in Technology (Civil / Electrical and Electronics / Mechanical Engineering).\n\n"
+            "Postgraduate:\n"
+            "- Post Graduate Diploma in Education (PGDE): 2 semesters, Full-time/Part-time/Weekend, Nchiru, Ksh. 60,000/semester. Entry: BEd Science/Arts/Agricultural Education.\n"
+            "- MEd Planning and Economics / MEd Management and Leadership: 3 years Part-time/Weekend, Nchiru, Ksh. 105,000/semester.\n"
+            "- PhD Education: 3 years.\n"
+        ),
+    },
+    {
+        "keywords": ["health", "shs", "school of health sciences", "bsc public health", "bsc clinical medicine", "bsc medical laboratory", "bsc environmental science", "epidemiology"],
+        "response": (
+            "School of Health Sciences (SHS) degree programmes:\n\n"
+            "Undergraduate (8 semesters, Full-time, Main Campus Nchiru, tuition Ksh. 45,000/semester):\n"
+            "- BSc Public Health: KCSE C+ aggregate with C+ in Biology/Chemistry/Maths/Physics and English/Kiswahili.\n"
+            "- BSc Community Health and Development: KCSE C+ with C+ in Biology and Chemistry, C in English/Kiswahili and Maths/Physics.\n"
+            "- BSc Clinical Medicine and Community Health: KCSE C+ with C+ in Biology, Chemistry, English/Kiswahili, Maths/Physics.\n"
+            "- BSc Medical Laboratory Sciences: KCSE C+ with C in Biology, Chemistry, English/Kiswahili, Maths/Physics.\n"
+            "- BSc Medical Microbiology\n"
+            "- BSc Health Records and Information Management: KCSE C+ with cluster C+ in Biology, Chemistry, Maths/Physics, English/Kiswahili, OR Diploma in Clinical Medicine.\n\n"
+            "Postgraduate:\n"
+            "- MSc Medical Education / MSc Epidemiology / MSc Public Health / MSc Medical Microbiology: 2 years Part-time/Weekend, Hart Towers, Ksh. 60,000/semester.\n"
+            "- PhD Epidemiology / PhD Public Health / PhD Molecular Medicine: 3 years Part-time/Weekend, Nchiru, Ksh. 105,000/semester.\n"
+        ),
+    },
+    {
+        "keywords": ["nursing", "son", "school of nursing", "bsc nursing", "bsc midwifery", "bsc health systems management", "bsc human nutrition"],
+        "response": (
+            "School of Nursing (SoN) degree programmes:\n\n"
+            "Undergraduate:\n"
+            "- BSc Nursing: KCSE C+ with C+ in Maths/Physics, English/Kiswahili, Chemistry, Biology/Biological Science. Duration: 8 semesters, Full-time, Nchiru, Ksh. 45,000/semester.\n"
+            "- BSc Midwifery: KCSE C+ with C in Biology and C in Maths and English/Kiswahili, OR Diploma in Health Records.\n"
+            "- BSc Health Systems Management: KCSE C+ with C+ in Chemistry/Physical Sciences and English/Kiswahili, C in Maths/Physics and Biology.\n"
+            "- BSc Human Nutrition and Dietetics: KCSE C+ with C+ in Chemistry/Physical Sciences and English/Kiswahili, C in Maths/Physics and Biology, OR Diploma in Nutrition.\n\n"
+            "Postgraduate:\n"
+            "- MSc Nursing: 2 years Part-time/Weekend, Hart Towers, Ksh. 60,000/semester.\n"
+            "- BSc Nursing - Upgrading Programme: 2.5 years, Full-time intensive (blended), Nchiru.\n"
+        ),
+    },
+    {
+        "keywords": ["science", "spas", "school of pure and applied sciences", "bsc mathematics", "bsc physics", "bsc chemistry", "bsc biology", "bsc statistics", "bsc environmental science", "bsc biotechnology", "bsc biochemistry"],
+        "response": (
+            "School of Pure and Applied Sciences (SPAS) degree programmes:\n\n"
+            "Undergraduate (8 semesters, Full-time, Main Campus Nchiru, tuition Ksh. 45,000/semester):\n"
+            "- BSc Mathematics: KCSE C+ with B- in Maths and C+ in English/Kiswahili.\n"
+            "- BSc Physics: KCSE C+ with C+ in Physics and C in Maths.\n"
+            "- BSc Chemistry: KCSE C+ with C+ in Chemistry and C in Maths.\n"
+            "- BSc Biology (options: Biochemistry, Biotechnology, Microbiology, Entomology, Parasitology, Plant Sciences)\n"
+            "- BSc Statistics: KCSE C+ with B- in Maths and C+ in English/Kiswahili.\n"
+            "- BSc Actuarial Science\n"
+            "- BSc Mathematics and Computer Science\n"
+            "- BSc Environmental Science and Resource Management: KCSE B- and C in Maths, plus two of Chemistry/Biology.\n"
+            "- BSc Biotechnology / BSc Biochemistry\n\n"
+            "Postgraduate:\n"
+            "- MSc Applied Mathematics / MSc Pure Mathematics / MSc Physics / MSc Chemistry / MSc Molecular Biology / MSc Entomology / MSc Environmental Science and Resource Management: 2 years.\n"
+            "- MSc Applied Statistics: 2 semesters, Ksh. 60,000/semester.\n"
+            "- PhD Mathematics / PhD Physics / PhD Chemistry / PhD Entomology: 3 years, Ksh. 105,000/semester.\n"
         ),
     },
     {
@@ -234,12 +361,12 @@ PROGRAMME_ALIASES = {
     "diploma": ["diploma", "tvet"],
     "certificate": ["certificate"],
     "short course": ["short course", "icdl", "huawei", "cisco", "cctv"],
-    "agriculture": ["agriculture", "agri"],
-    "business": ["business", "commerce", "economics"],
-    "engineering": ["engineering", "civil", "mechanical", "electrical"],
-    "education": ["education", "teaching"],
-    "nursing": ["nursing", "midwifery", "health"],
-    "science": ["science", "mathematics", "physics", "chemistry", "biology"],
+    "agriculture": ["agriculture", "agri", "horticulture", "food science", "animal health", "agribusiness", "crop protection"],
+    "business": ["business", "commerce", "economics", "bcom", "finance", "human resource", "hrm", "procurement", "supply chain", "accounting", "mba"],
+    "engineering": ["engineering", "civil", "mechanical", "electrical", "btech", "technology"],
+    "education": ["education", "teaching", "bed", "pgde", "med"],
+    "nursing": ["nursing", "midwifery", "health", "nutrition", "dietetics"],
+    "science": ["science", "mathematics", "physics", "chemistry", "biology", "statistics", "biotechnology", "biochemistry", "environmental", "public health", "clinical medicine", "medical laboratory"],
 }
 
 
@@ -251,18 +378,28 @@ def _tokens(text):
     return [t for t in _normalize(text).split() if t]
 
 
-def _fuzzy_contains(question, keyword):
-    """Return True if keyword (or a close alias) appears in question, tolerating typos."""
+def _match_score(question, keyword):
+    """Return a score for how well keyword matches question, or None.
+    Multi-word substring match scores higher than single-word token match.
+    Score tuple: (has_multiword, keyword_length) — higher wins.
+    """
     q = _normalize(question)
     kw = _normalize(keyword)
+    q_tokens = set(_tokens(q))
+    kw_tokens = set(_tokens(kw))
+
+    # Multi-word keyword: substring match
+    if len(kw_tokens) > 1:
+        if kw in q:
+            return (1, len(kw))
+        return None
+
+    # Single-word keyword: whole word token match, then substring match
+    if kw in q_tokens:
+        return (0, len(kw))
     if kw in q:
-        return True
-    # token-level: allow one missing/extra char for short typos (e.g. 'omputer' -> 'computer')
-    qt = set(_tokens(q))
-    kt = set(_tokens(kw))
-    if kt and kt & qt:
-        return True
-    return False
+        return (0, len(kw))
+    return None
 
 
 def _suggest_programme(question):
@@ -270,7 +407,7 @@ def _suggest_programme(question):
     q = _normalize(question)
     for name, aliases in PROGRAMME_ALIASES.items():
         for alias in aliases:
-            if _fuzzy_contains(q, alias):
+            if _match_score(q, alias) is not None:
                 return name
     return None
 
@@ -278,11 +415,19 @@ def _suggest_programme(question):
 def _hardcoded_reply(question):
     q = _normalize(question)
 
-    # 1. Direct keyword match
+    # 1. Direct keyword match — pick the best scoring entry
+    best_item = None
+    best_score = None
     for item in KNOWLEDGE:
         for kw in item["keywords"]:
-            if _fuzzy_contains(q, kw):
-                return item["response"] + CONTACT_INFO
+            score = _match_score(q, kw)
+            if score is not None and (best_score is None or score > best_score):
+                best_score = score
+                best_item = item
+                break  # one keyword match per entry is enough
+
+    if best_item is not None:
+        return best_item["response"] + CONTACT_INFO
 
     # 2. Programme suggestion for typos
     suggestion = _suggest_programme(q)
@@ -304,9 +449,18 @@ def _hardcoded_reply(question):
 
 
 def _topic_reply(topic):
+    q = _normalize(topic)
+    best_item = None
+    best_score = None
     for item in KNOWLEDGE:
-        if topic in item["keywords"]:
-            return item["response"]
+        for kw in item["keywords"]:
+            score = _match_score(q, kw)
+            if score is not None and (best_score is None or score > best_score):
+                best_score = score
+                best_item = item
+                break
+    if best_item is not None:
+        return best_item["response"]
     return "I don't have detailed information on that topic right now."
 
 
