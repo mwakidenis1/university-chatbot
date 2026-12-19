@@ -53,7 +53,7 @@ function updateInputHint() {
   const firstWord = input.value.trim().toLowerCase().split(/\s+/, 1)[0];
   inputHint.textContent = shorthand[firstWord]
     ? `I'll understand "${firstWord}" as "${shorthand[firstWord]}".`
-    : "Suggestions appear as you type; follow-up questions use this chat’s context.";
+    : "";
 }
 
 function showFollowups(suggestions) {

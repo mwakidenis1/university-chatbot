@@ -602,7 +602,7 @@ def infer_intent(
 
     if normalized_message in _GREETINGS:
         return _intent_result(
-            "Hi! Welcome to the MUST University Chatbot. What can I help you find "
+            "Hi! Welcome to the Meru University Chatbot. What can I help you find "
             "today? I can answer questions about programmes, fees, entry "
             "requirements, intakes, and campuses.",
             "greeting",

@@ -86,7 +86,7 @@ class ThinkTests(unittest.TestCase):
 
         self.assertEqual(result["intent"], "greeting")
         self.assertIn("Hi!", result["response"])
-        self.assertIn("Welcome", result["response"])
+        self.assertIn("Welcome to the Meru University Chatbot.", result["response"])
         self.assertTrue(result["suggestions"])
         self.assertEqual(set(result), EXPECTED_KEYS)
 
