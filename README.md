@@ -26,6 +26,8 @@ python app.py
 
 Open `http://127.0.0.1:5000` in your browser.
 
+![Chatbot running in browser](assets/20261220_013841.jpg)
+
 ## Configuration
 
 Set these environment variables as needed:
