@@ -32,18 +32,35 @@
     .suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 18px; background: #fbfcfb; }
     .suggestion { border: 1px solid #dce8df; border-radius: 999px; padding: 8px 12px; color: #285d48; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
     .suggestion:hover { border-color: #9dc6ac; background: #f3faf5; }
-    .composer { display: flex; gap: 10px; padding: 18px 20px; border-top: 1px solid #e8eee9; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 28px; border-bottom: 1px solid #e8eee9; color: #718079; background: #fff; font-size: 11px; }
+    .clear { border: 0; padding: 4px 0; color: #28664d; background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
+    .composer { display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 18px; border-top: 1px solid #e8eee9; }
+    .composer-label { color: #53645b; font-size: 12px; font-weight: 700; }
+    .composer-row { display: flex; gap: 10px; }
     input { min-width: 0; flex: 1; border: 1px solid #dce5de; border-radius: 12px; padding: 12px 14px; outline: none; font: inherit; font-size: 14px; }
     input:focus { border-color: #4a9973; box-shadow: 0 0 0 3px #4a997320; }
     .send { border: 0; border-radius: 12px; padding: 0 18px; color: white; background: #246c53; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     .send:disabled { opacity: .6; cursor: wait; }
+    .followups { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 16px; background: #fbfcfb; }
+    .followups[hidden] { display: none; }
+    .intent-meta { display: block; margin-top: 8px; color: #75827c; font-size: 10px; text-transform: capitalize; }
+    .input-hint { min-height: 16px; margin: -10px 20px 14px; color: #718079; font-size: 11px; }
+    .typing { display: inline-flex; align-items: center; gap: 8px; color: #6b7972; }
+    .dots { display: inline-flex; gap: 3px; }
+    .dots i { width: 4px; height: 4px; border-radius: 50%; background: #559174; animation: pulse 1s infinite alternate; }
+    .dots i:nth-child(2) { animation-delay: .2s; }
+    .dots i:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { to { opacity: .25; transform: translateY(-2px); } }
     .note { margin: 12px 4px 0; color: #75827c; font-size: 11px; line-height: 1.5; }
     @media (max-width: 520px) {
       body { padding: 12px; }
       .header { padding: 21px; }
       .chat { min-height: 300px; padding: 20px; }
       .suggestions { padding: 0 20px 16px; }
+      .toolbar { padding: 10px 20px; }
+      .followups { padding: 0 20px 16px; }
       .composer { padding: 14px; }
+      .input-hint { margin: -7px 14px 12px; }
     }
   </style>
 </head>
@@ -60,69 +77,34 @@
       <header class="header">
         <p class="eyebrow">MUST student information</p>
         <h1>How can I help?</h1>
-        <p class="intro">Ask about programmes, fees, intakes, or courses.</p>
+        <p class="intro">Answers are based on the MUST 2025-2026 prospectus. Follow-up questions can use the chat context.</p>
       </header>
+      <div class="toolbar">
+        <span>Prospectus-powered • MySQL optional</span>
+        <button class="clear" id="clear" type="button">Clear chat</button>
+      </div>
       <div class="chat" id="chat" role="log" aria-live="polite">
         <div class="bubble bot">Hello! I can help you find information about MUST. What would you like to know?</div>
       </div>
       <div class="suggestions" aria-label="Suggested questions">
-        <button class="suggestion" type="button">Available programmes</button>
-        <button class="suggestion" type="button">Fees structure</button>
+        <button class="suggestion" type="button">BSc programmes</button>
+        <button class="suggestion" type="button">Master's programmes</button>
+        <button class="suggestion" type="button">TVET diplomas</button>
         <button class="suggestion" type="button">Next intake</button>
-        <button class="suggestion" type="button">Course units</button>
       </div>
+      <div class="followups" id="followups" aria-label="Contextual follow-up questions" hidden></div>
       <form class="composer" id="form">
-        <input id="message" name="message" autocomplete="off" placeholder="Type your question..." aria-label="Your question" required>
-        <button class="send" id="send" type="submit">Send</button>
+        <label class="composer-label" for="message">Or type your own question</label>
+        <div class="composer-row">
+          <input type="text" id="message" name="message" list="prompt-options" autocomplete="off" maxlength="300" placeholder="Ask about a programme, fee, or campus..." aria-label="Your question" aria-describedby="input-hint" required>
+          <datalist id="prompt-options"></datalist>
+          <button class="send" id="send" type="submit">Send</button>
+        </div>
       </form>
+      <p class="input-hint" id="input-hint" aria-live="polite"></p>
     </section>
-    <p class="note">Information is provided as a guide. Confirm current fees, deadlines, and programme details through official MUST channels.</p>
+    <p class="note">This assistant searches the supplied prospectus; it does not replace official advice. Confirm current fees, deadlines, and programme details with MUST.</p>
   </main>
-  <script>
-    const form = document.getElementById("form");
-    const input = document.getElementById("message");
-    const chat = document.getElementById("chat");
-    const send = document.getElementById("send");
-
-    function addBubble(text, kind) {
-      const bubble = document.createElement("div");
-      bubble.className = `bubble ${kind}`;
-      bubble.textContent = text;
-      chat.appendChild(bubble);
-      chat.scrollTop = chat.scrollHeight;
-    }
-
-    async function sendMessage(text) {
-      const message = text.trim();
-      if (!message || send.disabled) return;
-      addBubble(message, "user");
-      input.value = "";
-      send.disabled = true;
-      try {
-        const response = await fetch("/message", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message })
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "The request could not be completed.");
-        addBubble(data.response, "bot");
-      } catch (error) {
-        addBubble(error.message || "Could not reach the chatbot. Please try again.", "bot");
-      } finally {
-        send.disabled = false;
-        input.focus();
-      }
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      sendMessage(input.value);
-    });
-
-    document.querySelectorAll(".suggestion").forEach((button) => {
-      button.addEventListener("click", () => sendMessage(button.textContent));
-    });
-  </script>
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
 </body>
 </html>
