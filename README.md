@@ -1,5 +1,7 @@
 # University Chatbot | MUST
 
+![University Chatbot screenshot](assets/screenshot.svg)
+
 Flask-powered chatbot that answers questions about Meru University of Science and Technology using the MUST 2025-2026 prospectus. Assistant replies stream in progressively with a natural typing effect instead of appearing all at once.
 
 ## Prerequisites
