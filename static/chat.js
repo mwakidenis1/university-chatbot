@@ -34,6 +34,43 @@ function addBubble(text, kind, metadata) {
   chat.scrollTop = chat.scrollHeight;
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+const TYPE_CHUNK = 6;
+const TYPE_INTERVAL = 45;
+const PAUSE_CHARS = ".!?";
+const PAUSE_EXTRA = 300;
+
+async function typeBubble(text, kind, metadata) {
+  const bubble = document.createElement("div");
+  bubble.className = `bubble ${kind}`;
+  bubble.textContent = "";
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+
+  let i = 0;
+  while (i < text.length) {
+    const end = Math.min(i + TYPE_CHUNK, text.length);
+    bubble.textContent = text.slice(0, end);
+    chat.scrollTop = chat.scrollHeight;
+    i = end;
+    await sleep(TYPE_INTERVAL);
+    if (i < text.length && PAUSE_CHARS.includes(text[i - 1])) {
+      await sleep(PAUSE_EXTRA);
+    }
+  }
+
+  if (metadata) {
+    const meta = document.createElement("span");
+    meta.className = "intent-meta";
+    meta.textContent = `Intent: ${metadata.intent.replace(/_/g, " ")} | confidence ${Math.round(metadata.confidence * 100)}%`;
+    bubble.appendChild(meta);
+  }
+  return bubble;
+}
+
 function remember(role, content) {
   conversation.push({ role, content: content.slice(0, 300) });
   while (conversation.length > 8) conversation.shift();
@@ -109,7 +146,7 @@ async function sendMessage(text) {
     const metadata = Number.isFinite(data.confidence)
       ? { intent: data.intent, confidence: data.confidence }
       : null;
-    addBubble(renderedReply, "bot", metadata);
+    await typeBubble(renderedReply, "bot", metadata);
     remember("assistant", renderedReply);
     showFollowups(data.suggestions);
     updatePromptOptions(data.suggestions);
