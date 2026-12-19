@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: University Chatbot | MUST
+message: >-
+  If you use this software, please cite it as below.
+authors:
+  - family-names: Mwakidenis
+    given-names: Dennis
+    email: d27715920@gmail.com
+    affiliation: Meru University of Science and Technology
+    orcid: https://orcid.org/0000-0000-0000-0000
+repository-code: https://github.com/mwakidenis1/university-chatbot
+url: https://github.com/mwakidenis1/university-chatbot
+doi: ""
+version: 1.0.0
+date-released: 2026-12-20
+contact: d27715920@gmail.com
+license: MIT
+keywords:
+  - chatbot
+  - university
+  - prospectus
+  - flask
+  - MUST
+abstract: >-
+  A Flask-powered chatbot that answers questions about Meru University of
+  Science and Technology using the MUST 2025-2026 prospectus. Assistant replies
+  render progressively with a natural typing streaming effect instead of
+  appearing all at once.
+references:
+  - type: software
+    title: Flask
+    version: "3.0"
+    url: https://flask.palletsprojects.com/
+identifiers:
+  - type: doi
+    value: ""
