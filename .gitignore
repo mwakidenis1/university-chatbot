@@ -20,6 +20,9 @@ instance/
 *.db
 *.log
 
+# Runtime uploads (user attachments / TTS audio)
+uploads/
+
 # OS files
 .DS_Store
 Thumbs.db
