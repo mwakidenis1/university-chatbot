@@ -68,7 +68,7 @@ async function typeBubble(text, kind, metadata) {
   chat.scrollTop = chat.scrollHeight;
 
   let i = 0;
-  while (i < text.length && !ttsCancelled) {
+  while (i < text.length) {
     const end = Math.min(i + TYPE_CHUNK, text.length);
     bubble.textContent = text.slice(0, end);
     chat.scrollTop = chat.scrollHeight;
