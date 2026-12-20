@@ -36,13 +36,8 @@ Set these environment variables as needed:
 |---|---|---|
 | `PORT` | `5000` | Port Flask listens on |
 | `FLASK_DEBUG` | `1` to enable | Set to `1` for debug mode |
-| `DB_HOST` | `localhost` | MySQL host (optional knowledge source) |
-| `DB_USER` | `root` | MySQL user |
-| `DB_PASSWORD` | `` | MySQL password |
-| `DB_NAME` | `university_chatbot` | MySQL database |
-| `DB_PORT` | `3306` | MySQL port |
 
-MySQL is optional. If it is unavailable, the chatbot falls back to the embedded prospectus knowledge base.
+The chatbot uses the embedded prospectus knowledge base.
 
 ## API
 
