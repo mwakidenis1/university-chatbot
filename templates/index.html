@@ -52,6 +52,42 @@
     .dots i:nth-child(2) { animation-delay: .2s; }
     .dots i:nth-child(3) { animation-delay: .4s; }
     @keyframes pulse { to { opacity: .25; transform: translateY(-2px); } }
+
+    /* Attachments */
+    .attachments { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 28px; background: #f1f5f2; border-bottom: 1px solid #e8eee9; }
+    .attachments[hidden] { display: none; }
+    .attachment { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #dce5de; border-radius: 10px; background: #fff; font-size: 12px; }
+    .attachment.pending { border-style: dashed; border-color: #9dc6ac; background: #f3faf5; }
+    .attachment-thumb { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; border: 1px solid #e4ebe5; }
+    .pdf-icon, .doc-icon { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; border: 1px solid #dce5de; background: #fbfcfb; font-size: 11px; font-weight: 700; color: #246c53; }
+    .attachment-info { display: flex; flex-direction: column; overflow: hidden; }
+    .attachment-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; font-weight: 700; }
+    .attachment-meta { color: #718079; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+    .attachment-remove { border: 0; background: transparent; color: #b3402e; font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; }
+    .attachment-remove:hover { color: #7a2a1f; }
+
+    /* Voice controls */
+    .voice-controls { display: flex; align-items: center; gap: 8px; padding: 6px 28px 10px; background: #fbfcfb; border-bottom: 1px solid #e8eee9; }
+    .voice-chip { border: 1px solid #dce5de; border-radius: 10px; padding: 6px 10px; background: #fff; color: #172521; font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .voice-chip:hover { border-color: #4a9973; }
+    .voice-chip.recording { border-color: #b3402e; background: #fdecea; color: #b3402e; animation: pulseRed 1.2s infinite alternate; }
+    .voice-chip.speaking { border-color: #246c53; background: #eef6f2; color: #246c53; }
+    .voice-chip.muted { opacity: .5; }
+    .voice-chip:disabled { opacity: .4; cursor: not-allowed; }
+    @keyframes pulseRed { to { box-shadow: 0 0 0 4px #fdecea20; } }
+    .voice-status { font-size: 11px; color: #718079; margin-left: 6px; }
+    .waveform { width: 120px; height: 28px; background: #f1f5f2; border-radius: 6px; margin-left: 6px; }
+
+    /* Widgets */
+    .widget-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 28px; background: #f1f5f2; border-bottom: 1px solid #e8eee9; }
+    .widget { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #dce5de; border-radius: 10px; background: #fff; min-width: 150px; font-size: 12px; }
+    .widget-label { font-weight: 700; color: #172521; }
+    .widget-input { border: 1px solid #dce5de; border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px; }
+    .widget-submit { border: 0; border-radius: 6px; padding: 6px 12px; background: #246c53; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+    .widget-submit:hover { background: #1d5a44; }
+    .widget-minichat { display: flex; flex-direction: column; gap: 6px; }
+    .widget-chip { border: 1px solid #dce5de; border-radius: 999px; padding: 6px 10px; background: #fff; color: #285d48; font: inherit; font-size: 12px; cursor: pointer; }
+    .widget-chip:hover { border-color: #9dc6ac; background: #f3faf5; }
     .note { margin: 12px 4px 0; color: #75827c; font-size: 11px; line-height: 1.5; }
     @media (max-width: 520px) {
       body { padding: 12px; }
@@ -94,11 +130,20 @@
         <button class="suggestion" type="button">Next intake</button>
       </div>
       <div class="followups" id="followups" aria-label="Contextual follow-up questions" hidden></div>
+      <div class="attachments" id="attachments" hidden></div>
+      <div class="voice-controls">
+        <button class="voice-chip" id="mic" type="button" aria-label="Push-to-talk dictation">🎙️ Push to talk</button>
+        <button class="voice-chip" id="tts" type="button" aria-label="Toggle TTS mute">🔊 TTS</button>
+        <span class="voice-status" id="voice-status"></span>
+        <canvas class="waveform" id="voice-wave" aria-hidden="true"></canvas>
+      </div>
       <form class="composer" id="form">
         <label class="composer-label" for="message">Or type your own question</label>
         <div class="composer-row">
           <input type="text" id="message" name="message" list="prompt-options" autocomplete="off" maxlength="300" placeholder="Ask about a programme, fee, or campus..." aria-label="Your question" aria-describedby="input-hint" required>
           <datalist id="prompt-options"></datalist>
+          <input type="file" id="attachments-input" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.txt,.webm,.ogg,.wav,.mp3,.m4a" aria-label="Attach files" style="display:none">
+          <button class="voice-chip" id="attach" type="button" aria-label="Attach files">📎 Attach</button>
           <button class="send" id="send" type="submit">Send</button>
         </div>
       </form>
