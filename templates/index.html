@@ -140,17 +140,17 @@
       <form class="composer" id="form">
         <label class="composer-label" for="message">Or type your own question</label>
         <div class="composer-row">
-          <input type="text" id="message" name="message" list="prompt-options" autocomplete="off" maxlength="300" placeholder="Ask about a programme, fee, or campus..." aria-label="Your question" aria-describedby="input-hint" required>
+          <input type="text" id="message" name="message" list="prompt-options" autocomplete="off" maxlength="300" placeholder="Ask about a programme, fee, or campus..." aria-label="Your question" aria-describedby="input-hint">
           <datalist id="prompt-options"></datalist>
           <input type="file" id="attachments-input" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.txt,.webm,.ogg,.wav,.mp3,.m4a" aria-label="Attach files" style="display:none">
           <button class="voice-chip" id="attach" type="button" aria-label="Attach files">📎 Attach</button>
-          <button class="send" id="send" type="submit">Send</button>
+          <button class="send" id="send" type="button">Send</button>
         </div>
       </form>
       <p class="input-hint" id="input-hint" aria-live="polite"></p>
     </section>
     <p class="note">This assistant searches the supplied prospectus; it does not replace official advice. Confirm current fees, deadlines, and programme details with MUST.</p>
   </main>
-  <script src="{{ url_for('static', filename='chat.js') }}?v=2" defer></script>
+  <script src="{{ url_for('static', filename='chat.js') }}?v=3" defer></script>
 </body>
 </html>

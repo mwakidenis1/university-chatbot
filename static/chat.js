@@ -458,6 +458,8 @@ clear.addEventListener("click", () => {
   input.focus();
 });
 
+send.addEventListener("click", () => sendMessage(input.value));
+
 form.addEventListener("submit", handleManualSubmit);
 
 input.addEventListener("input", updateInputHint);
