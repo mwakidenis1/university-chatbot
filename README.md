@@ -55,6 +55,28 @@ Returns the chatbot response with intent, confidence, corrections, suggestions, 
 
 Assistant replies render progressively in `static/chat.js` (`typeBubble`): 6-character chunks every 45ms, with a short pause after sentence-ending punctuation (`.`, `!`, `?`). Tune pacing via the `TYPE_CHUNK`, `TYPE_INTERVAL`, and `PAUSE_EXTRA` constants at the top of `static/chat.js`.
 
+## Multimodal UX
+
+Three upgrades are implemented:
+
+1. **Voice & audio (push-to-talk dictation)** — A push-to-talk recorder (`static/chat.js` `toggleRecording`) captures microphone audio with a live canvas waveform, sends it to `POST /stt`, and inserts the transcript into the composer as a manual text fallback. Assistant replies can be played back via low-latency TTS (`POST /tts`) with mute/toggle controls. Starting speech or pressing stop cancels active TTS playback and inflight audio-stream requests (barge-in interruption). Audio metadata (duration_ms, mimetype, transcript status) is persisted per attachment.
+
+2. **Vision & document parsing** — Users can upload screenshots, receipts, diagrams, and PDFs via `POST /message` (multipart) or `POST /upload`. Explicit MIME/size validation is enforced (`app.py` `_validate_file`), with a virus-scan hook placeholder and signed scope storage keys (`_storage_key`). Attachments render as compact previews with page-region references and structured extraction/comparison views. Attachments are normalized into multimodal message parts (image + extracted text/page).
+
+3. **Inline widgets** — Interactive widgets render inside assistant threads: datepickers for intake/deadline queries, application forms for admissions, and minichat quick-topic chips for clarification flows (`_build_widgets` in `app.py`).
+
+## API additions
+
+`POST /message` — Accepts `multipart/form-data` with `message`, `context` (JSON string), and `files[]`. Returns the standard payload plus `parts` (attachment metadata) and `widgets` (inline UI).
+
+`POST /upload` — Single-file upload returning `{ key, filename, mime, size, url, uploaded_at }`.
+
+`POST /tts` — Synthesizes TTS audio from `text` and returns `{ key, mime, size, duration_ms, url, transcript, transcript_status }`.
+
+`POST /stt` — Accepts `audio` file, returns `{ key, filename, mime, size, url, duration_ms, transcript, transcript_status, virus_scan }`.
+
+`GET /files/<key>` — Serves stored attachments and TTS audio.
+
 ## Tests
 
 ```bash
