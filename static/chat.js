@@ -111,7 +111,6 @@ function updateInputHint() {
 }
 
 function showFollowups(suggestions) {
-  if (!followups) return;
   followups.replaceChildren();
   (suggestions || []).slice(0, 4).forEach((text) => {
     const button = document.createElement("button");
@@ -450,10 +449,8 @@ function handleManualSubmit(event) {
 clear.addEventListener("click", () => {
   conversation.length = 0;
   chat.replaceChildren();
-  if (followups) {
-    followups.replaceChildren();
-    followups.hidden = true;
-  }
+  followups.replaceChildren();
+  followups.hidden = true;
   updatePromptOptions([]);
   clearAttachments();
   stopTTS();
